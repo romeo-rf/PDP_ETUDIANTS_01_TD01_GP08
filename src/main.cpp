@@ -16,16 +16,12 @@ void setup()
   pinMode(LED, OUTPUT);
   Serial.begin(9600);
   dht.begin();
+
   sensor_t sensor;
   dht.temperature().getSensor(&sensor);
   dht.humidity().getSensor(&sensor);
-}
 
-void loop()
-{
   sensors_event_t event;
-  // Effectuer une mesure toutes les 5s
-  delay(5000);
 
   // Afficher l'humidité relative avec un peu de formatage
   float temp_measure = -999.0;
@@ -55,4 +51,10 @@ void loop()
     Serial.println(F("°C"));
     temp_measure = event.temperature;
   }
+
+  Serial.println("DeepSleep for 5 seconds...");
+  delay(100);
+  ESP.deepSleep(5e6); 
 }
+
+void loop(){}
